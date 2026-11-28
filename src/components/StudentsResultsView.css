@@ -312,6 +312,31 @@
   border-radius: 50%;
 }
 
+.student-cell-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.student-id-name {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.student-row-name {
+  font-weight: 600;
+  color: var(--slate-900);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.student-table-container table {
+  width: 100%;
+}
+
 .hero-avatar {
   width: 48px;
   height: 48px;
