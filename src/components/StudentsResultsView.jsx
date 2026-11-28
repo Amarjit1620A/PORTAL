@@ -747,8 +747,7 @@ export default function StudentsResultsView({
                             )}
                           </div>
                           <div className="student-id-name">
-                            <span className="student-row-name">{st.name}</span>
-                            <span className="student-row-id">{st.id}</span>
+                            <span className="student-row-name">{st.name.split(' ')[0]}</span>
                           </div>
                         </td>
                         <td className="metric-cell">{st.attendance}%</td>
