@@ -1,0 +1,968 @@
+/* ========================================================
+   PRE-LOGIN PUBLIC PORTAL (MAKAUTEXAM-INSPIRED + LIQUID GLASS)
+   Members Area · University Image Area · Letters & Notices · Applications
+   Cross-OS Pixel-Perfect Layout · Full 10-bit Color Flow & Light/Dark Support
+   ======================================================== */
+
+.prelogin-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  background:
+    radial-gradient(circle at 12% 10%, var(--flow-color-1, rgba(99, 102, 241, 0.14)) 0%, transparent 48%),
+    radial-gradient(circle at 88% 82%, var(--flow-color-2, rgba(236, 72, 153, 0.12)) 0%, transparent 48%),
+    linear-gradient(135deg, var(--bg-app) 0%, var(--bg-app-stop-2, var(--bg-app)) 55%, var(--bg-app-stop-3, var(--bg-app)) 100%);
+  color: var(--slate-800);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: clip;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+/* Top Edge-to-Edge Navigation Bar */
+.prelogin-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  padding: max(10px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 10px max(24px, env(safe-area-inset-left));
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  backdrop-filter: blur(18px) saturate(185%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 -1px 0 rgba(15, 23, 42, 0.05),
+    0 8px 24px -12px rgba(15, 23, 42, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+[data-theme="dark"] .prelogin-navbar {
+  background: rgba(15, 23, 42, 0.78);
+  border-bottom-color: rgba(148, 163, 184, 0.2);
+}
+
+.prelogin-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.prelogin-logo-wrap {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.prelogin-logo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.prelogin-brand-text {
+  min-width: 0;
+}
+
+.prelogin-brand-title {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--slate-900);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prelogin-brand-sub {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  color: var(--primary-600);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prelogin-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(241, 245, 249, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 9999px;
+  padding: 4px;
+}
+
+[data-theme="dark"] .prelogin-nav-links {
+  background: rgba(30, 41, 59, 0.72);
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+.prelogin-nav-pill {
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slate-600);
+  transition: transform 0.18s var(--motion-ease-spring), background-color 0.16s ease, color 0.16s ease;
+  white-space: nowrap;
+}
+
+.prelogin-nav-pill:hover {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--primary-600);
+}
+
+[data-theme="dark"] .prelogin-nav-pill:hover {
+  background: rgba(51, 65, 85, 0.85);
+  color: var(--primary-400);
+}
+
+.prelogin-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.prelogin-login-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--primary-600);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 16px -4px color-mix(in srgb, var(--primary-600) 55%, transparent);
+  transition: transform 0.2s var(--motion-ease-spring), filter 0.18s ease;
+}
+
+.prelogin-login-cta:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* Live Official Announcement Ticker */
+.prelogin-ticker-bar {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: linear-gradient(90deg, var(--primary-700) 0%, var(--primary-600) 50%, var(--primary-700) 100%);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.prelogin-ticker-label {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: rgba(15, 23, 42, 0.28);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.prelogin-ticker-track-wrap {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 7px 14px;
+}
+
+.prelogin-ticker-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 36px;
+  animation: tickerScroll 28s linear infinite;
+}
+
+.prelogin-ticker-bar:hover .prelogin-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes tickerScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.prelogin-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.prelogin-ticker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fde047;
+}
+
+/* Main Content Wrapper */
+.prelogin-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 20px clamp(14px, 2.5vw, 28px) 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Section 1: University Image Area + Highlights */
+.prelogin-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.9fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.university-gallery-card {
+  position: relative;
+  min-height: 320px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 20px 44px -18px rgba(15, 23, 42, 0.28);
+  background: #0f172a;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+[data-theme="dark"] .university-gallery-card {
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+.university-slide-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  transition: transform 0.7s var(--motion-ease-out);
+}
+
+.university-gallery-card:hover .university-slide-bg {
+  transform: scale(1.02);
+}
+
+.university-slide-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.14) 0%, rgba(15, 23, 42, 0.45) 48%, rgba(15, 23, 42, 0.92) 100%),
+    radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.35), transparent 55%);
+}
+
+.university-slide-top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 2;
+}
+
+.university-campus-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.52);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.university-slide-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.university-arrow-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.55);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.18s ease, transform 0.18s var(--motion-ease-spring);
+}
+
+.university-arrow-btn:hover {
+  background: var(--primary-600);
+  transform: scale(1.06);
+}
+
+.university-slide-body {
+  position: relative;
+  z-index: 2;
+  padding: 22px 24px;
+  color: #ffffff;
+}
+
+.university-slide-body h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(20px, 2.5vw, 27px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.university-slide-body p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: rgba(241, 245, 249, 0.9);
+  max-width: 60ch;
+  line-height: 1.45;
+}
+
+.university-slide-footer {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.university-slide-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.university-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.38);
+  transition: width 0.24s ease, background-color 0.2s ease;
+}
+
+.university-dot.active {
+  width: 22px;
+  background: #ffffff;
+}
+
+/* Right Hero Panel: University Highlights & Quick Result/Exam Access */
+.university-overview-card {
+  contain: content;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 16px 36px -16px rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="dark"] .university-overview-card {
+  background: rgba(15, 23, 42, 0.76);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+.overview-card-header h3 {
+  font-family: var(--font-heading);
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--slate-900);
+}
+
+.overview-card-header p {
+  font-size: 12.5px;
+  color: var(--slate-500);
+  margin-top: 3px;
+}
+
+.university-stats-mini {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.uni-mini-tile {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+[data-theme="dark"] .uni-mini-tile {
+  background: rgba(30, 41, 59, 0.65);
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+.uni-mini-value {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--primary-600);
+}
+
+.uni-mini-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--slate-500);
+}
+
+.university-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Section 2: MEMBERS AREA (Student, Teacher, Admin Login Cards) */
+.prelogin-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.prelogin-section-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.prelogin-section-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--primary-50);
+  color: var(--primary-600);
+  border: 1px solid var(--primary-200);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.prelogin-section-head h2 {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--slate-900);
+  letter-spacing: -0.015em;
+}
+
+.prelogin-section-head p {
+  font-size: 12.5px;
+  color: var(--slate-500);
+}
+
+.members-area-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.member-portal-card {
+  contain: content;
+  position: relative;
+  border-radius: 22px;
+  padding: 20px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.24) 100%);
+  backdrop-filter: blur(20px) saturate(200%);
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.88),
+    0 14px 30px -16px rgba(15, 23, 42, 0.16);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: transform 1ms linear, box-shadow 0.14s ease;
+}
+
+[data-theme="dark"] .member-portal-card {
+  background: linear-gradient(145deg, rgba(18, 28, 56, 0.48) 0%, rgba(12, 18, 38, 0.34) 100%);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.member-portal-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary-400);
+  box-shadow: 0 20px 38px -14px color-mix(in srgb, var(--primary-600) 24%, rgba(15, 23, 42, 0.18));
+}
+
+.member-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.member-role-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.28);
+}
+
+.member-role-badge.student {
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+}
+
+.member-role-badge.teacher {
+  background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+}
+
+.member-role-badge.admin {
+  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+}
+
+.member-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--primary-50);
+  color: var(--primary-700);
+  border: 1px solid var(--primary-200);
+}
+
+[data-theme="dark"] .member-tag {
+  color: var(--primary-300, #a5b4fc);
+}
+
+.member-portal-card h3 {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--slate-900);
+  margin-top: 8px;
+}
+
+.member-portal-card p {
+  font-size: 12.5px;
+  color: var(--slate-600);
+  line-height: 1.48;
+  margin-top: 4px;
+}
+
+.member-features-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--slate-600);
+}
+
+.member-features-list li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.member-features-list li svg {
+  color: var(--primary-600);
+  flex-shrink: 0;
+}
+
+/* Signature Animated Portal Login Buttons (Student / Teacher / Admin) */
+.member-portal-card .btn,
+.prelogin-hero-grid .btn {
+  width: 100%;
+  justify-content: center;
+  padding: 11px 16px;
+  border-radius: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: transform 0.24s var(--motion-ease-spring), box-shadow 0.24s ease, filter 0.24s ease;
+}
+
+.member-portal-card:nth-child(1) .btn,
+.member-portal-card:nth-child(1) .btn.btn-primary {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.88) 0%, rgba(79, 70, 229, 0.88) 55%, rgba(99, 102, 241, 0.92) 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.42) !important;
+  box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.55) !important;
+}
+
+.member-portal-card:nth-child(2) .btn,
+.member-portal-card:nth-child(2) .btn.btn-secondary {
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.88) 0%, rgba(13, 148, 136, 0.88) 55%, rgba(20, 184, 166, 0.92) 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.42) !important;
+  box-shadow: 0 10px 24px -8px rgba(5, 150, 105, 0.55) !important;
+}
+
+.member-portal-card:nth-child(3) .btn,
+.member-portal-card:nth-child(3) .btn.btn-secondary {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.88) 0%, rgba(79, 70, 229, 0.88) 55%, rgba(109, 40, 217, 0.92) 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.42) !important;
+  box-shadow: 0 10px 24px -8px rgba(124, 58, 237, 0.55) !important;
+}
+
+.member-portal-card .btn:hover:not(:disabled),
+.prelogin-hero-grid .btn:hover:not(:disabled) {
+  transform: translate3d(0, -3px, 0) scale(1.022);
+  filter: brightness(1.07);
+}
+
+.member-portal-card:nth-child(1) .btn:hover:not(:disabled) {
+  box-shadow: 0 16px 32px -8px rgba(37, 99, 235, 0.72), 0 0 20px rgba(99, 102, 241, 0.35);
+}
+
+.member-portal-card:nth-child(2) .btn:hover:not(:disabled) {
+  box-shadow: 0 16px 32px -8px rgba(5, 150, 105, 0.72), 0 0 20px rgba(20, 184, 166, 0.35);
+}
+
+.member-portal-card:nth-child(3) .btn:hover:not(:disabled) {
+  box-shadow: 0 16px 32px -8px rgba(124, 58, 237, 0.72), 0 0 20px rgba(139, 92, 246, 0.35);
+}
+
+.member-portal-card .btn:hover:not(:disabled) svg,
+.prelogin-hero-grid .btn:hover:not(:disabled) svg {
+  transform: translateX(4px) scale(1.1);
+}
+
+/* Section 3: Letters & Notices Area + Applications Area */
+.prelogin-board-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.glass-board-panel {
+  contain: content;
+  border-radius: 22px;
+  padding: 20px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.24) 100%);
+  backdrop-filter: blur(20px) saturate(200%);
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.88),
+    0 14px 32px -16px rgba(15, 23, 42, 0.16);
+}
+
+[data-theme="dark"] .glass-board-panel {
+  background: linear-gradient(145deg, rgba(18, 28, 56, 0.46) 0%, rgba(12, 18, 38, 0.34) 100%);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.board-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.board-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.board-filter-chip {
+  padding: 5px 11px;
+  border-radius: 9999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--slate-600);
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid var(--border-light);
+}
+
+[data-theme="dark"] .board-filter-chip {
+  background: rgba(30, 41, 59, 0.65);
+}
+
+.board-filter-chip.active {
+  background: var(--primary-600);
+  color: #ffffff;
+  border-color: var(--primary-600);
+}
+
+.board-search-input {
+  min-width: 170px;
+  flex: 1;
+  max-width: 240px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-light);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--slate-800);
+  font-size: 12.5px;
+  outline: none;
+}
+
+[data-theme="dark"] .board-search-input {
+  background: rgba(30, 41, 59, 0.75);
+}
+
+.notices-feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-height: 390px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.notice-row-btn {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: transform 0.16s var(--motion-ease-spring), border-color 0.16s ease, background-color 0.16s ease;
+}
+
+[data-theme="dark"] .notice-row-btn {
+  background: rgba(30, 41, 59, 0.56);
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+.notice-row-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--primary-400);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="dark"] .notice-row-btn:hover {
+  background: rgba(30, 41, 59, 0.9);
+}
+
+.notice-meta-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--slate-500);
+}
+
+.notice-badge-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.notice-title-text {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--slate-900);
+  line-height: 1.35;
+}
+
+.notice-ref-line {
+  font-size: 11.5px;
+  color: var(--slate-500);
+}
+
+/* Applications Grid */
+.applications-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.application-service-card {
+  text-align: left;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: transform 0.18s var(--motion-ease-spring), border-color 0.16s ease, background-color 0.16s ease;
+}
+
+[data-theme="dark"] .application-service-card {
+  background: rgba(30, 41, 59, 0.56);
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+.application-service-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-400);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+[data-theme="dark"] .application-service-card:hover {
+  background: rgba(30, 41, 59, 0.9);
+}
+
+.application-icon-chip {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--primary-50);
+  color: var(--primary-600);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.application-service-card h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--slate-900);
+  line-height: 1.3;
+}
+
+.application-service-card p {
+  font-size: 11.5px;
+  color: var(--slate-500);
+  line-height: 1.4;
+}
+
+.application-status-tag {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary-600);
+}
+
+/* Footer Strip */
+.prelogin-footer {
+  width: 100%;
+  max-width: 1260px;
+  margin: 8px auto 0;
+  padding: 14px clamp(14px, 2.5vw, 28px) 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--slate-500);
+}
+
+.prelogin-footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.prelogin-footer-links button {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary-600);
+}
+
+.prelogin-footer-links button:hover {
+  text-decoration: underline;
+}
+
+/* Responsive Breakpoints (iPhone / Mobile / Tablet / Desktop) */
+@media (max-width: 1024px) {
+  .prelogin-nav-links {
+    display: none;
+  }
+
+  .prelogin-hero-grid,
+  .prelogin-board-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .members-area-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .prelogin-navbar {
+    padding: max(10px, env(safe-area-inset-top)) 12px 10px;
+  }
+
+  .members-area-grid,
+  .applications-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .university-gallery-card {
+    min-height: 265px;
+  }
+
+  .prelogin-login-cta span {
+    display: none;
+  }
+}

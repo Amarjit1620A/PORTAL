@@ -1,0 +1,224 @@
+/* Portal Customizer Drawer CSS */
+.customizer-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  z-index: 100;
+  display: flex;
+  justify-content: flex-end;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.customizer-drawer {
+  width: 480px;
+  max-width: 95vw;
+  height: 100vh;
+  height: 100dvh;
+  background-color: var(--bg-surface);
+  border-left: 1px solid var(--border-light);
+  box-shadow: -10px 0 25px -5px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  animation: slideDrawerLeft 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.customizer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.customizer-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.customizer-header-icon {
+  color: var(--primary-600);
+}
+
+.customizer-title {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--slate-900);
+}
+
+.customizer-subtitle {
+  font-size: 12px;
+  color: var(--slate-500);
+  margin-top: 2px;
+}
+
+.customizer-close-btn {
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  color: var(--slate-400);
+  transition: all 0.15s ease;
+}
+
+.customizer-close-btn:hover {
+  background-color: var(--slate-100);
+  color: var(--slate-900);
+}
+
+.customizer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.customizer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.customizer-section:last-child {
+  border-bottom: none;
+}
+
+.section-label-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--slate-800);
+}
+
+.customizer-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.customizer-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slate-600);
+}
+
+/* Color Swatches Grid */
+.color-swatches-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.color-swatch-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background-color: var(--slate-50);
+  text-align: left;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.color-swatch-card:hover {
+  background-color: var(--bg-surface);
+  border-color: var(--border-hover);
+}
+
+.color-swatch-card.active {
+  border-color: var(--primary-600);
+  box-shadow: 0 0 0 1.5px var(--primary-600);
+  background-color: var(--bg-surface);
+}
+
+.swatch-circle {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.swatch-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--slate-800);
+  flex: 1;
+}
+
+.swatch-check {
+  color: var(--primary-600);
+}
+
+.theme-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+/* Radio Options */
+.nav-options-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.radio-option-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background-color: var(--slate-50);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.radio-option-card:hover {
+  background-color: var(--bg-surface);
+  border-color: var(--border-hover);
+}
+
+.radio-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--slate-800);
+}
+
+.backup-desc {
+  font-size: 12px;
+  color: var(--slate-500);
+  line-height: 1.45;
+}
+
+.backup-buttons-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+@keyframes slideDrawerLeft {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}

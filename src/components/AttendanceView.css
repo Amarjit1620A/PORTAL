@@ -1,0 +1,274 @@
+/* Attendance View CSS */
+.attendance-view-layout {
+  display: flex;
+  flex-direction: column;
+}
+
+.attendance-controls-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.controls-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.control-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.control-field.search-field {
+  flex: 1;
+  min-width: 220px;
+}
+
+.control-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--slate-600);
+}
+
+.attend-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.attend-search-wrap .search-icon {
+  position: absolute;
+  left: 10px;
+  color: var(--slate-400);
+}
+
+.attend-search-wrap .text-input {
+  padding-left: 32px;
+  width: 100%;
+}
+
+.attendance-summary-pills {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--border-light);
+  padding-top: 14px;
+  flex-wrap: wrap;
+}
+
+.summary-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.pill-present {
+  background-color: var(--emerald-50);
+  color: var(--emerald-600);
+  border: 1px solid var(--emerald-100);
+}
+
+.pill-late {
+  background-color: var(--amber-50);
+  color: var(--amber-600);
+  border: 1px solid var(--amber-100);
+}
+
+.pill-absent {
+  background-color: var(--rose-50);
+  color: var(--rose-600);
+  border: 1px solid var(--rose-100);
+}
+
+/* Table */
+.attendance-table-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  overflow-x: auto;
+}
+
+.attendance-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.attendance-table th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--slate-400);
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.attendance-table td {
+  padding: 12px 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.attend-student-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.attend-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--slate-100);
+  color: var(--slate-700);
+  font-weight: 700;
+  font-size: 11.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.attend-avatar-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.attend-avatar-initials {
+  position: relative;
+  z-index: 0;
+}
+
+.attend-name {
+  font-weight: 600;
+  color: var(--slate-900);
+}
+
+.attend-id {
+  font-size: 11px;
+  color: var(--slate-400);
+}
+
+.term-attend-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 160px;
+}
+
+.term-attend-track {
+  flex: 1;
+  height: 6px;
+  background-color: var(--slate-200);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.term-attend-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.term-attend-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slate-700);
+  min-width: 32px;
+}
+
+.attend-quick-adjust-group {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  margin-left: 6px;
+}
+
+.btn-attend-adj {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-surface);
+  color: var(--slate-700);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.btn-attend-adj:hover {
+  background-color: var(--slate-100);
+  border-color: var(--primary-500);
+  color: var(--primary-600);
+}
+
+.btn-attend-adj:active {
+  transform: scale(0.92);
+}
+
+/* Status Buttons */
+.status-buttons-group {
+  display: inline-flex;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.status-btn {
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slate-600);
+  background-color: var(--bg-surface);
+  border-right: 1px solid var(--border-light);
+  transition: all 0.15s ease;
+}
+
+.status-btn:last-child {
+  border-right: none;
+}
+
+.status-btn:hover {
+  background-color: var(--slate-50);
+}
+
+.status-btn.btn-pres.active {
+  background-color: #10b981;
+  color: #ffffff;
+}
+
+.status-btn.btn-lat.active {
+  background-color: #f59e0b;
+  color: #ffffff;
+}
+
+.status-btn.btn-abs.active {
+  background-color: #ef4444;
+  color: #ffffff;
+}
