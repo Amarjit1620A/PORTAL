@@ -887,10 +887,16 @@ export default function StudentsResultsView({
                           </form>
                         )}
                         <div className="hero-meta">
-                          {selectedStudent.id}
-                          {selectedStudent.rollNo ? ` · Roll No: ${selectedStudent.rollNo}` : ''}
+                          Reg No: <strong>{selectedStudent.regNo || selectedStudent.id}</strong>
+                          {' · '}Class Roll: <strong>{selectedStudent.rollNo || '—'}</strong>
                           {' · '}{selectedStudent.section} · {selectedStudent.term || academicTerm}
                         </div>
+                        {workspace !== 'student' && (
+                          <div className="hero-meta" style={{ marginTop: '4px', display: 'flex', flexWrap: 'wrap', gap: '10px', fontSize: '12px' }}>
+                            <span>Email: <strong>{selectedStudent.email || '—'}</strong></span>
+                            <span>Password: <strong>{selectedStudent.password || selectedStudent.initialPassword || 'Vault Protected'}</strong></span>
+                          </div>
+                        )}
                         {Array.isArray(selectedStudent.selectedSubjects) && selectedStudent.selectedSubjects.length > 0 && (
                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '6px' }}>
                             {selectedStudent.selectedSubjects.map((subj) => (
