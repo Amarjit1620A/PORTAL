@@ -15,7 +15,7 @@ export default function CaptchaBox({
         <label className="auth-label" htmlFor={id}>
           Human verification (CAPTCHA)
         </label>
-        <span className="captcha-hint-badge">Text / Numbers</span>
+        <span className="captcha-hint-badge">A-Z, a-z, 0-9</span>
       </div>
 
       <div className="captcha-visual-row">
@@ -54,10 +54,10 @@ export default function CaptchaBox({
           type="text"
           className="auth-input"
           value={value}
-          onChange={(e) => onChange(e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase())}
-          placeholder="Type the letters & numbers shown above"
+          onChange={(e) => onChange(e.target.value.replace(/[^a-zA-Z0-9]/g, ''))}
+          placeholder="Type exact letters (A-Z, a-z) & numbers"
           autoComplete="off"
-          autoCapitalize="characters"
+          autoCapitalize="none"
           spellCheck={false}
           maxLength={6}
           required
