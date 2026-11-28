@@ -895,6 +895,8 @@ export default function StudentsResultsView({
                           <div className="hero-meta" style={{ marginTop: '4px', display: 'flex', flexWrap: 'wrap', gap: '10px', fontSize: '12px' }}>
                             <span>Email: <strong>{selectedStudent.email || '—'}</strong></span>
                             <span>Password: <strong>{selectedStudent.password || selectedStudent.initialPassword || 'Vault Protected'}</strong></span>
+                            <span>Entry Year: <strong>{selectedStudent.entryYear || String(selectedStudent.term || academicTerm).match(/\d{4}/)?.[0] || '2026'}</strong></span>
+                            <span>Exit Year: <strong>{selectedStudent.exitYear || String((Number(String(selectedStudent.term || academicTerm).match(/\d{4}/)?.[0] || 2026) + 4))}</strong></span>
                           </div>
                         )}
                         {Array.isArray(selectedStudent.selectedSubjects) && selectedStudent.selectedSubjects.length > 0 && (
