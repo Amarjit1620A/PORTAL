@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 
-const CAPTCHA_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const CAPTCHA_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
 const CAPTCHA_LENGTH = 6;
 const CAPTCHA_TTL_MS = 5 * 60 * 1000;
 const MAX_ACTIVE_CAPTCHAS = 1000;
@@ -17,7 +17,7 @@ const PALETTE = [
 function hashChallenge(code, captchaId) {
   return crypto
     .createHash('sha256')
-    .update(`${String(code).trim().toUpperCase()}:${captchaId}`)
+    .update(`${String(code).trim()}:${captchaId}`)
     .digest();
 }
 
@@ -117,7 +117,7 @@ export class CaptchaManager {
 
   verifyChallenge({ captchaId, captchaAnswer }) {
     const id = String(captchaId || '').trim();
-    const answer = String(captchaAnswer || '').trim().toUpperCase();
+    const answer = String(captchaAnswer || '').trim();
 
     if (!id || !answer) {
       return {
