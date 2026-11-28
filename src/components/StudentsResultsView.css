@@ -335,6 +335,18 @@
 
 .student-table-container table {
   width: 100%;
+  border-collapse: collapse;
+}
+
+.student-table-container th,
+.student-table-container td {
+  padding: 12px 16px;
+}
+
+.student-table-container th:first-child,
+.student-cell-profile {
+  padding-right: 36px !important;
+  min-width: 165px;
 }
 
 .hero-avatar {
