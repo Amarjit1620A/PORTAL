@@ -122,14 +122,23 @@ function generateRegNo(role, existingUsers = [], preferredRegNo = '', extraRecor
   return candidate;
 }
 
-function generateSpecialCode(prefix = 'TCH') {
+function generateSpecialCode(prefix = 'TCH', existingUsers = []) {
+  const used = new Set(
+    existingUsers.map((u) => String(u.specialCode || '').trim().toUpperCase()).filter(Boolean)
+  );
   const letters = String(prefix || 'TCH')
     .replace(/[^A-Za-z]/g, '')
     .toUpperCase()
     .slice(0, 3)
     .padEnd(3, 'X');
-  const digits = String(crypto.randomInt(100, 1000));
-  return `${letters}-${digits}`;
+  let code = '';
+  let attempts = 0;
+  do {
+    const digits = String(crypto.randomInt(1000, 10000));
+    code = `${letters}-${digits}`;
+    attempts += 1;
+  } while (used.has(code.toUpperCase()) && attempts < 200);
+  return code;
 }
 
 function sanitizeUser(user) {
@@ -547,10 +556,13 @@ export function attachPortalMiddlewares(server, rootDir) {
       if (customReg && users.some((u) => String(u.regNo || '').trim() === customReg)) {
         return sendJson(res, 409, { success: false, error: 'This 10-digit Registration Number is already assigned.' });
       }
+      if (customCode && users.some((u) => String(u.specialCode || '').trim().toUpperCase() === customCode.toUpperCase())) {
+        return sendJson(res, 409, { success: false, error: 'This Special Code is already assigned to another account.' });
+      }
       const newAdmin = {
         id: `usr_${crypto.randomUUID()}`,
         regNo: generateRegNo('Admin', users, customReg),
-        specialCode: customCode || generateSpecialCode('ADM'),
+        specialCode: customCode || generateSpecialCode('ADM', users),
         name,
         email,
         role: 'Admin',
@@ -1023,10 +1035,14 @@ export function attachPortalMiddlewares(server, rootDir) {
         const pwdErr = validatePassword(initialPwd);
         if (pwdErr) return sendJson(res, 400, { success: false, error: pwdErr });
       }
+      const customCode = String(body.specialCode || '').trim();
+      if (customCode && users.some((u) => String(u.specialCode || '').trim().toUpperCase() === customCode.toUpperCase())) {
+        return sendJson(res, 409, { success: false, error: 'This Special Code is already assigned to another account.' });
+      }
       const newTeacher = {
         id: `usr_${crypto.randomUUID()}`,
         regNo: generateRegNo('Teacher', users, customReg),
-        specialCode: String(body.specialCode || '').trim() || generateSpecialCode('TC'),
+        specialCode: customCode || generateSpecialCode('TC', users),
         name,
         email,
         role: 'Teacher',
@@ -1075,7 +1091,7 @@ export function attachPortalMiddlewares(server, rootDir) {
         department: String(body.department ?? users[idx].department).trim(),
         assignedClass: String(body.assignedClass ?? users[idx].assignedClass).trim(),
         subject: String(body.subject ?? users[idx].subject ?? '').trim(),
-        specialCode: String(body.specialCode ?? users[idx].specialCode ?? '').trim() || users[idx].specialCode,
+        specialCode: users[idx].specialCode || generateSpecialCode('TC', users),
         updatedAt: new Date().toISOString()
       };
       saveUsersStore(users);
